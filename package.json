@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "scripts": {
+    "build": "esbuild src.js --bundle --minify --outfile=game/bundle.js",
+    "test": "node route.cjs"
+  }
+}
