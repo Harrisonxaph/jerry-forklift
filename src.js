@@ -33,25 +33,25 @@ c.fillStyle='#959596';c.fillRect(0,0,1024,1024)
 for(let i=0;i<155000;i++){let s=i<3000?random()*52:random()*3;c.fillStyle='rgba('+(random()<.5?'30,28,26':'255,255,255')+','+(s>3?.021:.14)+')';c.fillRect(random()*1024,random()*1024,s,s)}
 c.strokeStyle='#595c5e';c.lineWidth=2;c.strokeRect(0,0,1024,1024)
 for(let i=0;i<100;i++){c.fillStyle='#31363720';c.fillRect(random()*1024,random()*1024,random()*75,1)}})
-concrete.wrapS=concrete.wrapT=T.RepeatWrapping;concrete.repeat.set(8,10)
-box(scene,0,-.06,0,32,.12,40,new T.MeshStandardMaterial({map:concrete,roughness:.86}))
+concrete.wrapS=concrete.wrapT=T.RepeatWrapping;concrete.repeat.set(8,15)
+box(scene,0,-.06,0,32,.12,60,new T.MeshStandardMaterial({map:concrete,roughness:.86}))
 const glow=new T.MeshBasicMaterial({color:0xfffdf2}),lightTex=texture(256,256,c=>{let g=c.createRadialGradient(128,128,1,128,128,128);g.addColorStop(0,'#fffbeb');g.addColorStop(1,'#fff0');c.fillStyle=g;c.fillRect(0,0,256,256)})
 function pool(x,y,z,w,d,opacity){let a=decal(scene,x,y,z,w,d,lightTex,0,-Math.PI/2);a.material.opacity=opacity}
 for(let s of [-1,1]){
-block(0,5,s*19,32,10,.3,0x9ba4ab);block(s*15,5,0,.4,10,38,0x89979d)
-for(let i=-14;i<15;i+=.42)block(i,5,s*18.82,.04,10,.06,0x899298)
+block(0,5,s*29,32,10,.3,0x9ba4ab);block(s*15,5,0,.4,10,58,0x89979d)
+for(let i=-14;i<15;i+=.42)block(i,5,s*28.82,.04,10,.06,0x899298)
 for(let i=-10;i<=10;i+=5){
-block(i,2.25,s*18.6,4.6,4.5,.25,dark)
-for(let j=0;j<30;j++)block(i,.08+j*.14,s*18.4,4.2,.129,.14,steel)
-sign(scene,i,5,s*18.3,1.6,.73,'0'+(i/5+3),'#223143','white',s===1?Math.PI:0)
-box(scene,i,7.5,s*18.25,4.8,1.6,.1,glow)
-for(let j=-2;j<=2;j++)block(i+j,7.5,s*18.15,.055,1.7,.1,steel)}
-for(let a of [5.6,11.6]){
+block(i,2.25,s*28.6,4.6,4.5,.25,dark)
+for(let j=0;j<30;j++)block(i,.08+j*.14,s*28.4,4.2,.129,.14,steel)
+sign(scene,i,5,s*28.3,1.6,.73,'0'+(i/5+3),'#223143','white',s===1?Math.PI:0)
+box(scene,i,7.5,s*28.25,4.8,1.6,.1,glow)
+for(let j=-2;j<=2;j++)block(i+j,7.5,s*28.15,.055,1.7,.1,steel)}
+for(let a of [9.6]){
 let x=s*a
-for(let j=-4;j<=4;j++){
+for(let j=-7;j<=7;j++){
 let z=j*3.65
 for(let k of [-1,1]){block(x+k*.92,3.7,z,.14,7.4,.14,blue);block(x+k*.92,.32,z,.22,.64,.22,yellow)}
-if(j===4)break
+if(j===7)break
 for(let y of [.15,2.12,4.09,6.06]){
 block(x,y,z+1.825,2,.15,3.65,orange)
 block(x,y+.09,z+1.825,1.82,.045,3.5,wood)
@@ -66,11 +66,11 @@ block(x-s*.82,y+.56,b-.23,.02,.21,.28,0xe6e0d5)
 block(x-s*.84,y+.55,b-.23,.01,.04,.21,dark)
 if(k===1)block(x-s*1.01,y,z+1.825,.03,.105,.37,white)
 }}}}
-block(s*3.85,.003,0,.095,.006,30,yellow)
-for(let z=-14;z<15;z+=2)block(s*3.55,.005,z,.065,.01,.9,white)
+block(s*7.85,.003,0,.095,.006,52,yellow)
+for(let z=-26;z<27;z+=2)block(s*7.55,.005,z,.065,.01,.9,white)
 }
-block(0,9.8,0,32,.2,40,0x68737c)
-for(let z=-18;z<=18;z+=4){
+block(0,9.8,0,32,.2,60,0x68737c)
+for(let z=-26;z<=26;z+=4){
 block(0,8.8,z,31,.42,.18,dark);block(0,8.58,z,31,.06,.42,steel)
 for(let x of [-8,-2,2,8]){
 block(x,8.32,z,.05,.55,.05,dark);block(x,8,z,.54,.13,2.7,dark)
@@ -140,24 +140,55 @@ sign(load,-.252,.52,.583,.239,.144,'↑↑','#68411400','#462c16')
 const mint=new T.MeshBasicMaterial({color:0x52ffac})
 for(let s of [-1,1]){box(target,s*1.55,.02,0,.09,.025,3.2,mint);box(target,0,.02,s*1.55,3.2,.025,.09,mint)}
 sign(target,0,.03,0,2.5,.7,'DROP ZONE','#104c40','#8bffbf').rotation.x=-Math.PI/2
+target.scale.set(1.45,1,1.45)
+const duck=group(load,0,1.39,0), tennis=group(load,0,1.39,0),bone=group(load,0,1.39,0)
+sphere(duck,0,.34,0,.58,.36,.45,0xffcf05)
+sphere(duck,.12,.75,.09,.355,.35,.337,0xffdb12)
+sphere(duck,.14,.69,.42,.25,.083,.19,0xff6312)
+for(const side of [-1,1]){
+ sphere(duck,.12+side*.15,.835,.38,.043,.055,.04,black)
+ sphere(duck,side*.46,.34,0,.17,.225,.33,0xffa205)
+}
+sphere(tennis,0,.55,0,.56,.56,.56,0xc1ef18)
+for(const side of [-1,1]){
+ const seam=mesh(tennis,new T.TorusGeometry(.456,.017,8,40),0,.55+side*.33,0,white)
+ seam.rotation.x=Math.PI/2
+ for(const dy of [-.14,.14])sphere(bone,side*.55,.37+dy,0,.23,.23,.23,white)
+}
+cyl(bone,0,.37,0,.165,1.12,white,'x')
+const toys=[duck,tennis,bone]
 let x,z,yaw,v,h,tilt,count,drops,time,held,active,lateral,depth,sv,fv,fall,vy,timer,msg,muted=false,audio
 const keys={},modal=$('dialog'),pin=$('#pin'),stats=document.querySelectorAll('b')
-function spawn(){steer=0;x=yaw=h=tilt=v=fall=0;z=count?13:10;held=false;load.position.set([0,-1.65,1.8][count],0,4);load.rotation.set(0,0,0);target.position.set([1.6,1,-1.8][count],0,-10);timer=0}
+function spawn(){steer=0;x=yaw=h=tilt=v=fall=0;z=count?15:10;held=false;load.position.set([0,-2.3,2.6][count],0,4);load.rotation.set(0,0,0);target.position.set([1.3,4.5,-5][count],0,[-12,-17,-21][count]);timer=0}
 function reset(){for(const k in controls)press(k,false);lastDraw=false;modal.close();active=false;count=drops=time=0;spawn()}
 function draw(t){
+toys.forEach((toy,i)=>{
+ toy.visible=i===Math.min(count,2)
+ toy.rotation.z=.08*Math.sin(t*4)+steer*.42
+ toy.position.y=1.39+Math.abs(Math.sin(t*5))*(held?.1:.025)
+})
 truck.position.set(x,0,z);truck.rotation.y=yaw;fork.position.y=h;mast.rotation.x=tilt
 head.rotation.y=active?-.68+steer:-1.72
 cam.position.copy(new T.Vector3(cam.aspect<1?1.75:2.65,3.45,cam.aspect<1?5.35:4.04).applyQuaternion(truck.quaternion).add(truck.position))
-if(Math.abs(cam.position.x)>4.29||Math.abs(cam.position.z)>17.8){let offset=cam.position.clone().sub(truck.position);let scale=Math.min(1,(4.29-Math.sign(offset.x)*x)/Math.abs(offset.x),(17.8-Math.sign(offset.z)*z)/Math.abs(offset.z));cam.position.copy(truck.position).addScaledVector(offset,scale);cam.position.y=3.45+(1-scale)*2.6}
+if(Math.abs(cam.position.x)>8.29||Math.abs(cam.position.z)>27.8){let offset=cam.position.clone().sub(truck.position);let scale=Math.min(1,(8.29-Math.sign(offset.x)*x)/Math.abs(offset.x),(27.8-Math.sign(offset.z)*z)/Math.abs(offset.z));cam.position.copy(truck.position).addScaledVector(offset,scale);cam.position.y=3.45+(1-scale)*2.6}
 cam.lookAt(new T.Vector3(cam.aspect<1?-.65:.37,cam.aspect<1?-.42:.82,-4.5).applyQuaternion(truck.quaternion).add(truck.position))
 cam.updateMatrixWorld()
-let pos=(held?target:load).position.clone();pos.y+=held?1:1.68+.06*Math.sin(t*3);pos.project(cam)
-pin.style.left=Math.max(8,Math.min(92,50+pos.x*50))+'%';pin.style.top=Math.max(22,Math.min(76,50-pos.y*50))+'%';pin.textContent=held?'DROP ZONE':'PICK UP'
+let pos=(held?target:load).position.clone();pos.y+=held?1:2.69+.06*Math.sin(t*3);const distance=Math.round(Math.hypot(pos.x-x,pos.z-z))
+pos.project(cam)
+pin.style.left=Math.max(8,Math.min(92,50+pos.x*50))+'%';pin.style.top=Math.max(22,Math.min(76,50-pos.y*50))+'%';pin.textContent=(held?'DROP ZONE':'PICK UP')+' · '+distance+' m'
 $('.info b').textContent=count+' / 3';stats[1].textContent=drops;stats[2].textContent=clock()
 $('strong').textContent=Math.round(Math.abs(v)*3.6);$('#height').textContent=h.toFixed(2)+' m'
 renderer.render(scene,cam)}
 function clock(){return [Math.floor(time/60),Math.floor(time%60)].map(a=>String(a).padStart(2,'0')).join(':')}
 
+function squeak(){
+ if(!audio||muted)return
+ for(const delay of [0,.14]){
+ const o=audio.createOscillator(),g=audio.createGain(),start=audio.currentTime+delay
+ o.type='sawtooth';o.frequency.setValueAtTime(380,start);o.frequency.exponentialRampToValueAtTime(155,start+.115)
+ g.gain.setValueAtTime(.045,start);g.gain.exponentialRampToValueAtTime(.0001,start+.12)
+ o.connect(g).connect(audio.destination);o.start(start);o.stop(start+.13)
+ }}
 function beep(f,d=.1){if(muted||!audio)return
 let o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}
 const controls={},aliases={ArrowUp:'W',ArrowDown:'S',ArrowLeft:'A',ArrowRight:'D',' ':'Space'}
@@ -171,7 +202,7 @@ b.onpointercancel=()=>press(k,false)
 b.onpointerup=()=>press(k,false)
 b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(k,true)};b.onlostpointercapture=()=>press(k,false);$('section').append(b)}
 $('section').insertAdjacentHTML('beforeend','<span>'+label+'</span>')}
-function pause(){for(let k in controls)press(k,false);$('h2').textContent=count===3?'Shift complete':'Paused';$('p').textContent=count===3?'3 delivered • '+drops+' drops • '+clock():'Keep loads low and slow down before turning.';$('dialog button').textContent=count===3?'New shift':'Resume';modal.showModal()}
+function pause(){for(let k in controls)press(k,false);$('h2').textContent=count===3?'Employee of the Mutt':'Paused';$('p').textContent=count===3?'3 delivered • '+drops+' drops • '+clock():'Keep loads low and slow down before turning.';$('dialog button').textContent=count===3?'New shift':'Resume';modal.showModal()}
 $('dialog button').onclick=()=>count===3?reset():modal.close()
 modal.oncancel=e=>{if(count===3)e.preventDefault()}
 $('#pause').onclick=pause;$('#restart').onclick=reset
@@ -190,54 +221,66 @@ function step(dt){
 if(!active||modal.open)return
 time+=dt;timer-=dt
 let old=v,drive=axis('W','S'),lastX=x,lastZ=z,lastYaw=yaw
-v=keys.Space?friction(v,6*dt):drive?clamp(v+drive*dt*(v*drive<0?3:1.95),-2.9,5.2):friction(v,dt*1.28)
-steer+=(axis('A','D')*.65-steer)*dt*6
+v=keys.Space?friction(v,6*dt):drive?clamp(v+drive*dt*(v*drive<0?3:1.95),-2.9,5.2):friction(v,dt*1.85)
+steer+=(axis('A','D')*.58-steer)*dt*8
 let turn=v*Math.tan(steer)/1.81
 yaw+=turn*dt
 let sn=Math.sin(yaw),cs=Math.cos(yaw)
 x-=sn*v*dt-.64*(sn-Math.sin(lastYaw));z-=cs*v*dt-.64*(cs-Math.cos(lastYaw))
 let forward=(x-load.position.x)*sn+(z-load.position.z)*cs,side=(load.position.x-x)*cs-(load.position.z-z)*sn
+// Ease into a pallet or delivery bay even when Drive stays pressed.
+if(!held&&!fall&&forward>1.7&&forward<4&&Math.abs(side)<.6&&v>0)
+ v=Math.min(v,Math.max(.65,(forward-2)*2))
+if(held&&v>0&&!keys.Space){
+ const gap=target.position.clone().sub(load.position)
+ const ahead=-gap.x*sn-gap.z*cs
+ const cross=gap.x*cs-gap.z*sn
+ if(Math.abs(cross)<1.65&&ahead>-.7&&ahead<6){
+  const safeSpeed=Math.sqrt(5*Math.max(0,ahead-.35))
+  if(v>safeSpeed)v=Math.max(safeSpeed,Math.min(old,v)-2.7*dt,0)
+ }
+}
 let limit=1.48
-if(held&&Math.abs(x-sn*depth+cs*lateral)>3.65&&Math.abs(x-sn*depth+cs*lateral)>Math.abs(load.position.x)||Math.abs(x)+Math.abs(sn)*limit>3.68||Math.abs(z)+Math.abs(cs)*limit>17.35||!held&&!fall&&Math.abs(side)<1.42&&Math.abs(forward)<1.84&&Math.abs(forward)<Math.abs(forward+v*dt)){
+if(held&&Math.abs(x-sn*depth+cs*lateral)>7.65&&Math.abs(x-sn*depth+cs*lateral)>Math.abs(load.position.x)||Math.abs(x)+Math.abs(sn)*limit>7.68||Math.abs(z)+Math.abs(cs)*limit>27.35||!held&&!fall&&Math.abs(side)<1.42&&Math.abs(forward)<1.84&&Math.abs(forward)<Math.abs(forward+v*dt)){
 x=lastX;z=lastZ;yaw=lastYaw;v=0;sn=Math.sin(yaw);cs=Math.cos(yaw)}
 let lift=axis('E','Q')
 tilt=clamp(tilt+axis('X','Z')*.23*dt,-.16,.14)
 h=clamp(h+lift*.66*dt,0,1.57)
 let diff=load.rotation.y-yaw
-let aligned=Math.abs(side)<.215&&Math.abs(Math.sin(diff))<.19
-let ready=aligned&&forward<2.17&&forward>=1.78&&Math.abs(tilt)<.053
+let aligned=Math.abs(side)<.47&&Math.abs(Math.sin(diff))<.39
+let ready=aligned&&forward<2.61&&forward>=1.78&&Math.abs(tilt)<.105
 if(!held&&!fall){
 if(forward>1.7&&forward<3&&Math.abs(side)<1.27){
-if(h>.105)message('Lower the forks',.18)
-else if(Math.abs(tilt)>=.053)message('Tilt forks back to level',.18)
+if(h>.23)message('Lower the forks',.18)
+else if(Math.abs(tilt)>=.105)message('Tilt forks back to level',.18)
 else if(!aligned)message('Reverse and line up both forks',.18)
 else if(ready)message('Pallet engaged   •   Hold Lift',.18)
 else message('Creep forward into the pallet',.18)
-if(ready&&h>.085&&h<.105&&lift>0){
-held=true;depth=forward;lateral=side;sv=0;fv=-v*.4;beep(430);timer=0}
-else if(forward<2.95&&v>0&&(!aligned||h>.11||Math.abs(tilt)>.053)){
-load.position.x=clamp(load.position.x-sn*v*dt,-3.2,3.2);load.position.z=clamp(load.position.z-cs*v*dt,-15,15)
+if(ready&&h>.06&&h<.24&&lift>0){
+held=true;depth=1.94;lateral=side*.18;sv=fv=0;tilt=0;squeak();timer=0}
+else if(forward<2.95&&v>0&&(!aligned||h>.23||Math.abs(tilt)>.105)){
+load.position.x=clamp(load.position.x-sn*v*dt,-6.7,6.7);load.position.z=clamp(load.position.z-cs*v*dt,-25,25)
 }}
 }
 if(held){
-let grip=1.72-h*.59
-sv=friction(sv+turn*v*dt*(1+h*.5),dt*grip)*Math.exp(-dt*1.9)
-fv=friction(fv+old-v-9.81*Math.sin(tilt)*dt,dt*grip*.72)*Math.exp(-dt*1.75)
+let grip=2.75-h*.72
+sv=friction(sv+turn*v*dt*(1+h*.5),dt*grip)*Math.exp(-dt*2.5)
+fv=friction(fv+old-v-9.81*Math.sin(tilt)*dt,dt*grip*.88)*Math.exp(-dt*2.35)
 lateral+=sv*dt;depth=Math.max(1.84,depth+fv*dt)
 if(depth<=1.84)fv=0
 load.position.set(x-sn*depth+cs*lateral,Math.max(0,h-.085+Math.sin(tilt)*.92),z-cs*depth-sn*lateral)
 load.rotation.set(tilt,yaw,-sv*.088,'YXZ')
-let inZone=Math.abs(load.position.x-target.position.x)<.95&&Math.abs(load.position.z-target.position.z)<.97
+let inZone=Math.abs(load.position.x-target.position.x)<1.65&&Math.abs(load.position.z-target.position.z)<1.65
 if(Math.abs(lateral)>.21||depth>2.17)message('Load slipping!   Ease off the controls',.15);if(inZone)message('Stop and lower the forks',.1)
-if(Math.abs(lateral)>.39||depth>2.33){
-held=false;fall=1;drops++;vy=.32;fx=cs*sv-sn*(v+fv);fz=-sn*sv-cs*(v+fv);beep(94,.47);message('Load lost!   Lower forks and try again',1.6)
+if(Math.abs(lateral)>.53||depth>2.49){
+held=false;fall=1;drops++;vy=.32;fx=cs*sv-sn*(v+fv);fz=-sn*sv-cs*(v+fv);beep(94,.47);message('Whoops! Five-second rule!',1.6)
 }else if(lift<0&&h<.08){
 held=false;load.position.y=0;load.rotation.set(0,yaw,0)
-if(inZone&&Math.abs(v)<.45){count++;beep(860,.5);if(count===3)pause();else{spawn();message('Delivered!   Next pallet',1.3)}}
-else if(Math.abs(lateral)>.21||depth>2.17)message('Load slipping!   Ease off the controls',.15);if(inZone)message('Stop before unloading')}
+if(inZone&&Math.abs(v)<1.6){count++;beep(860,.5);if(count===3)pause();else{spawn();message(count===1?'Quack delivered!':'Fetch champion!',1.6)}}
+else if(inZone)message('Stop before unloading')}
 }else if(fall){
 vy-=9.81*dt;load.position.y+=vy*dt;load.position.x+=fx*dt;load.position.z+=fz*dt;load.rotation.z+=2.4*dt
-if(load.position.y<0){load.position.y=0;load.position.x=clamp(load.position.x,-3.1,3.1);load.position.z=clamp(load.position.z,-15,15);load.rotation.set(0,yaw,0);fall=0;beep(68,.34)}}
+if(load.position.y<0){load.position.y=0;load.position.x=clamp(load.position.x,-6.7,6.7);load.position.z=clamp(load.position.z,-25,25);load.rotation.set(0,yaw,0);fall=0;beep(68,.34)}}
 wheels.forEach((a,i)=>{a.rotation.order='YXZ';a.rotation.x-=v*dt/.35;if(i%2)a.rotation.y=-steer})
 }
 let lastDraw=false,last=0
